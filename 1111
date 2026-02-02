@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>MONSTER STUDIO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 18px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    nav a {
+      opacity: 0.7;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .btn-outline {
+      border: 1px solid #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    main {
+      padding-top: 80px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      padding: 60px 40px 80px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .hero-left p {
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0.8;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #000;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #f5f5f5;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.7;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(145deg, #111, #333);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #333;
+    }
+
+    .hero-card-inner {
+      position: absolute;
+      inset: 0;
+      padding: 22px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.8;
+    }
+
+    .hero-card-center {
+      text-align: center;
+    }
+
+    .hero-card-center h2 {
+      font-size: 18px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-card-center p {
+      font-size: 11px;
+      opacity: 0.8;
+      max-width: 260px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid #555;
+      padding: 6px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      border-radius: 999px;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: #000;
+    }
+
+    .section {
+      padding: 40px 40px 80px;
+      border-top: 1px solid #111;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 20px;
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 13px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      opacity: 0.7;
+      max-width: 360px;
+      line-height: 1.6;
+    }
+
+    .grid-products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border-radius: 18px;
+      border: 1px solid #222;
+      overflow: hidden;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      background: linear-gradient(135deg, #222, #555);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.9;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      border-radius: 999px;
+      border: 1px solid #fff;
+      padding: 4px 10px;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    .product-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-name {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+    }
+
+    .product-price {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .product-cta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .link-underline {
+      border-bottom: 1px solid #fff;
+      padding-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10px;
+    }
+
+    footer {
+      border-top: 1px solid #111;
+      padding: 24px 40px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 14px 18px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      main {
+        padding-top: 64px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 18px 48px;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .section {
+        padding: 24px 18px 56px;
+      }
+
+      .grid-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      footer {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-products {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MONSTER STUDIO</div>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn-outline">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>New season.  
+          <br />Same attitude.</h1>
+        <p>
+          Мінімалістичний бренд одягу з акцентом на силует, текстуру та тишу. 
+          Без логотипів. Тільки настрій.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary">Переглянути колекцію</button>
+          <span class="hero-tag">Drop 01 / 2026</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-top">
+              <span>MONSTER STUDIO</span>
+              <span>EU / DK</span>
+            </div>
+            <div class="hero-card-center">
+              <h2>VOID LINE</h2>
+              <p>
+                Лімітована капсула в чорних та графітових відтінках. 
+                Створена для нічних міст.
+              </p>
+            </div>
+            <div class="hero-card-bottom">
+              <span class="pill">Pre-order only</span>
+              <span>Ships worldwide</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badge">Drop 01 / Limited</div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="shop">
+      <div class="section-header">
+        <div class="section-title">Featured pieces</div>
+        <div class="section-sub">
+          Кілька ключових силуетів з поточної колекції. 
+          Усе в унісекс-посадці, з акцентом на комфорт і форму.
+        </div>
+      </div>
+
+      <div class="grid-products">
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">New</span>
+            Oversized hoodie / graphite
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <span class="product-name">Void Hoodie</span>
+              <span class="product-price">€140</span>
+            </div>
+            <div class="product-meta">Щільний фліс, приховані шви, глибокий капюшон.</div>
+            <div class="product-cta">
+              <span class="link-underline">Add to bag</span>
+              <span>In stock</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">Drop</span>
+            Technical cargo / black
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <span class="product-name">Night Cargo</span>
+              <span class="product-price">€180</span>
+            </div>
+            <div class="product-meta">Водостійка тканина, регульовані манжети, приховані кишені.</div>
+            <div class="product-cta">
+              <span class="link-underline">Add to bag</span>
+              <span>Low stock</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">Core</span>
+            Minimal sneaker / off white
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <span class="product-name">Base Sneaker</span>
+              <span class="product-price">€220</span>
+            </div>
+            <div class="product-meta">Натуральна шкіра, мінімальний логотип, гумова підошва.</div>
+            <div class="product-cta">
+              <span class="link-underline">Add to bag</span>
+              <span>Pre-order</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <div class="section-title">About the brand</div>
+        <div class="section-sub">
+          MONSTER STUDIO — вигаданий бренд, створений як концепт. 
+          Ти можеш змінити назву, тексти, ціни й фото під себе.
+        </div>
+      </div>
+      <p style="font-size:13px; max-width:640px; line-height:1.7; opacity:0.8;">
+        Ідея — чистий, спокійний інтерфейс, як у Balenciaga, Nike, Yeezy та інших брендів:
+        багато повітря, великі заголовки, мінімум кольорів. 
+        Далі ти можеш підключити справжню корзину, оплату та адмінку (наприклад, через Shopify, WordPress, Tilda чи інший конструктор),
+        використовуючи цей дизайн як основу.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <div class="section-title">Contact</div>
+        <div class="section-sub">
+          Напиши свій email або соцмережі тут, якщо будеш робити реальний бренд.
+        </div>
+      </div>
+      <p style="font-size:13px; opacity:0.8; margin-bottom:16px;">
+        Email: hello@monsterstudio.fake  
+        <br />Instagram: @monsterstudio.fake
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 MONSTER STUDIO. Concept layout.</span>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </footer>
+</body>
+</html>
